@@ -5,37 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Battalion Command: Konduga-Bama axis</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <header id="topbar">
     <div class="brand">
-      <strong>Battalion Command</strong>
-      <span id="unit" class="muted"></span>
+      <div class="logo"><i class="ti ti-shield-star"></i></div>
+      <div>
+        <div class="title">Battalion Command</div>
+        <div id="unit" class="sub"></div>
+      </div>
     </div>
     <div id="clock" class="clock"></div>
+    <div id="rank" class="rank"></div>
     <div id="stats" class="stats"></div>
+    <button id="tourBtn" class="hbtn" title="Guided tour"><i class="ti ti-help-circle"></i> Tour</button>
   </header>
 
   <main>
     <section id="mapwrap">
       <div id="map"></div>
+      <div id="chips" class="chips"></div>
       <div id="toolhint" class="toolhint hidden"></div>
+      <div id="caption" class="caption hidden"></div>
     </section>
 
     <aside id="panel">
       <nav id="tabs">
-        <button data-tab="reports" class="active">Reports</button>
-        <button data-tab="ipb">IPB</button>
-        <button data-tab="estimate">Estimate</button>
-        <button data-tab="orders">Orders</button>
-        <button data-tab="aar">AAR</button>
-        <button data-tab="log">Log</button>
-        <button data-tab="exercise">Exercise</button>
+        <button data-tab="mission" class="active"><i class="ti ti-flag"></i><span>Mission</span></button>
+        <button data-tab="ipb"><i class="ti ti-map-2"></i><span>IPB</span></button>
+        <button data-tab="estimate"><i class="ti ti-notes"></i><span>Estimate</span></button>
+        <button data-tab="orders"><i class="ti ti-speakerphone"></i><span>Orders</span></button>
+        <button data-tab="aar"><i class="ti ti-player-play"></i><span>AAR</span></button>
+        <button data-tab="log"><i class="ti ti-list"></i><span>Log</span></button>
+        <button data-tab="exercise"><i class="ti ti-settings"></i><span>More</span></button>
       </nav>
       <div id="tabbody"></div>
     </aside>
   </main>
+
+  <div id="toasts"></div>
+  <div id="tour" class="hidden"><div class="spot"></div><div class="bubble"></div></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script type="module" src="js/ui.js"></script>

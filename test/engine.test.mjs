@@ -45,8 +45,8 @@ test('good IPB and an ambush on the real route interdicts the enemy', () => {
     const route = SCENARIO.routes[plan.routeId].pts;
     const mid = route[Math.floor(route.length / 2)];
     s.nais.push({ id: 'NAI 1', lat: mid[0], lng: mid[1], radiusKm: 2 });
-    s.sitemp.mlcoa = { target: plan.target, window: plan.window };
-    s.sitemp.mdcoa = { target: 'fob', window: 'night' };
+    s.sitemp.mlcoa = { route: plan.routeId, target: plan.target, window: plan.window };
+    s.sitemp.mdcoa = { route: 'R3', target: 'fob', window: 'night' };
     const o = defaultOrders();
     o.tasks.B = { task: 'ambush', nai: 'NAI 1', village: null };
     o.tasks.C = { task: 'patrol', nai: 'NAI 1', village: null };

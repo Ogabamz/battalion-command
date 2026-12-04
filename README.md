@@ -19,10 +19,20 @@ Game time runs **10 times faster** than real time (`TIME_SCALE = 10` in `js/conf
 
 The campaign goes on when you are offline. When you open the page again, the engine replays every event that happened while you were away.
 
+## New in v0.2
+
+- **Real ground.** The MSR (A4-7 Konduga-Bama), the Yedseram, Ngadda and Bararam rivers, villages, wetland and woodland come from OpenStreetMap.
+- **IPB slide pack.** Steps 1, 2A, 2B, 2C, 3, 4, 5a, 5b, 6 and 7, each with DRAW and WHY. The terrain overlay and the combined obstacle overlay are done for you. Terrain, obstacles and key terrain stay separate overlays.
+- **Guided tour** on the first visit (press Tour to see it again).
+- **Sgt Musa** gives tips, and a daily checklist shows the next step.
+- **Draft the estimate** from your IPB with one click.
+- **Replay** the enemy action on the map in the AAR.
+- **Promotion** from Lt Col upwards as you earn points.
+
 ## The daily cycle
 
 1. **0530H: INTSUM.** Patrol reports, CJTF tips, HUMINT, UAV and SIGINT. Each report has a grade (A-F reliability, 1-6 credibility). Some reports are false.
-2. **IPB.** Build three separate overlays on the real map: terrain, combined obstacle and key terrain. Place NAIs. Set the MLCOA and the MDCOA (enemy objective and time window).
+2. **IPB.** Work through the slide pack. Pick the key terrain, the MLCOA and MDCOA routes and the time window. Put NAIs on the crossings. Link each NAI to a company in the DSO.
 3. **Combat estimate.** Mission, specified and implied tasks, constraints, CCIRs, COA comparison and decision.
 4. **Orders.** Give each rifle company a task (patrol, ambush, defend the FOB, protect a village, clear the MSR, escort, rest). Set the C-UAS posture, stand-to, air request, CJTF screen and the daily convoy. Orders take 90 game minutes (9 real minutes) to take effect.
 5. **Execution.** The enemy follows a hidden plan. Your companies detect it, ambush it, defend or miss it.
@@ -33,7 +43,8 @@ The campaign goes on when you are offline. When you open the page again, the eng
 IPB score per day (100):
 
 - NAI on the real enemy route: 40
-- MLCOA objective correct: 25
+- MLCOA objective correct: 15
+- MLCOA route correct: 10
 - Time window correct: 10
 - MDCOA considered: 10
 - Estimate complete: 15

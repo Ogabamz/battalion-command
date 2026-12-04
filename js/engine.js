@@ -50,7 +50,8 @@ export function newCampaign({ seed = String(Date.now()), realNowMs = Date.now(),
     enemy: { strength: 60, drones: 2, ied: null },
     overlays: { terrain: [], obstacle: [], key: [] },
     nais: [],
-    sitemp: { mlcoa: { target: '', window: '' }, mdcoa: { target: '', window: '' } },
+    sitemp: { mlcoa: { route: '', target: '', window: '' }, mdcoa: { route: '', target: '', window: '' } },
+    ipb: { step: 0, kt: {} },
     estimate: { mission: '', specified: '', implied: '', constraints: '', ccir: '', coaCompare: '', decision: '' },
     orders: { active: defaultOrders(), pending: null },
     plans: {},
@@ -190,7 +191,7 @@ function endOfDayUpkeep(s, day) {
     s.enemy.strength = clamp(s.enemy.strength - 4, 0, 100);
     s.civil = clamp(s.civil + 5, 0, 100);
     s.score.total += 20;
-    log(s, dayStartMin(day + 1) - 60, `${n} fighters surrendered at Village ${rng.pick(['ALFA', 'BRAVO', 'CHARLIE'])}. Hand them over for safe-corridor processing.`, 'good');
+    log(s, dayStartMin(day + 1) - 60, `${n} fighters surrendered at ${SCENARIO.villages[rng.pick(['ALFA', 'BRAVO', 'CHARLIE'])].name}. Hand them over for safe-corridor processing.`, 'good');
   }
 }
 
@@ -218,13 +219,14 @@ export function scoreIpb(s, plan) {
   const route = SCENARIO.routes[plan.routeId].pts;
   const naiHit = s.nais.some((n) => distToRouteKm([n.lat, n.lng], route) <= n.radiusKm);
   const targetOk = s.sitemp.mlcoa.target === plan.target;
+  const routeOk = s.sitemp.mlcoa.route === plan.routeId;
   const windowOk = s.sitemp.mlcoa.window === plan.window;
   const mdOk = !!s.sitemp.mdcoa.target;
   const est = s.estimate;
   const filled = ['mission', 'specified', 'implied', 'constraints', 'ccir', 'coaCompare', 'decision'].filter((k) => (est[k] || '').trim().length >= 10).length;
   const estPts = Math.round((filled / 7) * 15);
-  const total = (naiHit ? 40 : 0) + (targetOk ? 25 : 0) + (windowOk ? 10 : 0) + (mdOk ? 10 : 0) + estPts;
-  return { naiHit, targetOk, windowOk, mdOk, estPts, total };
+  const total = (naiHit ? 40 : 0) + (targetOk ? 15 : 0) + (routeOk ? 10 : 0) + (windowOk ? 10 : 0) + (mdOk ? 10 : 0) + estPts;
+  return { naiHit, targetOk, routeOk, windowOk, mdOk, estPts, total };
 }
 
 export function resolveEnemyAction(s, plan) {
@@ -238,6 +240,7 @@ export function resolveEnemyAction(s, plan) {
 
   // 1. Detection and interdiction on the route.
   let interdicted = false;
+  let contactNai = null;
   for (const c of COYS) {
     const t = o.tasks[c];
     if ((t.task === 'patrol' || t.task === 'ambush') && t.nai && naiOnRoute(s, t.nai, route)) {
@@ -248,7 +251,8 @@ export function resolveEnemyAction(s, plan) {
         const loss = t.task === 'ambush' ? rng.int(25, 45) : rng.int(10, 25);
         enemyLoss += loss;
         ownWia += t.task === 'ambush' ? rng.int(0, 1) : rng.int(0, 3);
-        lines.push(`${c} Coy ${t.task === 'ambush' ? 'sprang its ambush' : 'made contact on patrol'} in ${t.nai}. Enemy group broke off with heavy losses.`);
+        contactNai = t.nai;
+        lines.push(`${c} Coy ${t.task === 'ambush' ? 'sprang its ambush' : 'made contact on patrol'} in ${t.nai}. The enemy group broke off with heavy losses.`);
         break;
       } else {
         lines.push(`${c} Coy was in ${t.nai} on the enemy route but did not detect the enemy.`);
@@ -259,7 +263,8 @@ export function resolveEnemyAction(s, plan) {
     if (rng.chance(0.5)) {
       interdicted = true;
       enemyLoss += rng.int(15, 30);
-      lines.push(`Air strike requested on ${o.air} hit the enemy column on the move.`);
+      contactNai = o.air;
+      lines.push(`The air strike on ${o.air} hit the enemy column on the move.`);
     } else {
       lines.push(`Air asset over ${o.air} arrived late and found nothing.`);
     }
@@ -303,15 +308,15 @@ export function resolveEnemyAction(s, plan) {
       outcome = 'repelled';
       enemyLoss += rng.int(10, 25);
       ownWia += rng.int(0, 2);
-      lines.push(`${guard} Coy was in Village ${v} and drove off the attackers.`);
+      lines.push(`${guard} Coy was in ${SCENARIO.villages[v].name} and drove off the attackers.`);
     } else if (warned) {
       outcome = 'village_warned';
       civHarm = rng.int(0, 3);
-      lines.push(`CJTF in Village ${v} raised the alarm. Most people fled in time. ${civHarm} civilians hurt.`);
+      lines.push(`CJTF in ${SCENARIO.villages[v].name} raised the alarm. Most people fled in time. ${civHarm} civilians hurt.`);
     } else {
       outcome = 'village_attacked';
       civHarm = rng.int(6, 25);
-      lines.push(`The enemy attacked Village ${v}. ${civHarm} civilians killed or abducted. Food and livestock taken.`);
+      lines.push(`The enemy attacked ${SCENARIO.villages[v].name}. ${civHarm} civilians killed or abducted. Food and livestock taken.`);
     }
   } else {
     outcome = 'enemy_resupplied';
@@ -332,7 +337,7 @@ export function resolveEnemyAction(s, plan) {
   if (plan.drones && s.enemy.drones > 0 && rng.chance(0.3)) s.enemy.drones -= 1;
 
   const opsPts = { interdicted: 30, repelled: 15, village_warned: 0, ied_emplaced: -5, enemy_resupplied: -10, village_attacked: -40, fob_penetrated: -40 }[outcome] - ownKia * 10 - ownWia * 2;
-  return { outcome, lines, ownKia, ownWia, enemyLoss, civHarm, opsPts };
+  return { outcome, lines, ownKia, ownWia, enemyLoss, civHarm, opsPts, contactNai };
 }
 
 function runConvoy(s, t) {

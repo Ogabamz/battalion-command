@@ -21,4 +21,4 @@ export const CONVOY_TIME_MIN = 11 * 60;
 export const CALENDAR_START = { month: 0, day: 15 }; // 15 January: dry season
 
 // Storage key for the save game in the browser.
-export const SAVE_KEY = 'battalion-command-save-v1';
+export const SAVE_KEY = 'battalion-command-save-v2';
