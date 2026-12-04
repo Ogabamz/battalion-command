@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Battalion Command: Konduga-Bama axis</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">
+      <strong>Battalion Command</strong>
+      <span id="unit" class="muted"></span>
+    </div>
+    <div id="clock" class="clock"></div>
+    <div id="stats" class="stats"></div>
+  </header>
+
+  <main>
+    <section id="mapwrap">
+      <div id="map"></div>
+      <div id="toolhint" class="toolhint hidden"></div>
+    </section>
+
+    <aside id="panel">
+      <nav id="tabs">
+        <button data-tab="reports" class="active">Reports</button>
+        <button data-tab="ipb">IPB</button>
+        <button data-tab="estimate">Estimate</button>
+        <button data-tab="orders">Orders</button>
+        <button data-tab="aar">AAR</button>
+        <button data-tab="log">Log</button>
+        <button data-tab="exercise">Exercise</button>
+      </nav>
+      <div id="tabbody"></div>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="js/ui.js"></script>
+</body>
+</html>

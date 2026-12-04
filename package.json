@@ -1,0 +1,1 @@
+{"name":"battalion-command","version":"0.1.0","type":"module","private":true,"scripts":{"test":"node --test test/*.test.mjs","start":"npx --yes http-server -c-1 -p 8080 ."}}
